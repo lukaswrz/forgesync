@@ -76,6 +76,10 @@ class GithubSyncer(Syncer):
 
         real = source_repo.real
 
+        # GitHub cannot set a default branch until the first commit is mirrored.
+        if real.empty:
+            raise RepositorySkippedError("Source repository is empty")
+
         mirrored = False
 
         if source_repo.name in self.repos:
